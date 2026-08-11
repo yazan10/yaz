@@ -1,0 +1,77 @@
+export interface Service {
+  id: string;
+  category: 'instagram' | 'tiktok' | 'youtube' | 'facebook' | 'telegram' | 'twitter';
+  name: string;
+  nameEn?: string;
+  description: string;
+  descriptionEn?: string;
+  pricePer1000: number;
+  minQuantity: number;
+  maxQuantity: number;
+  speed: string;
+  guarantee: string;
+  badge?: string;
+  iconName?: string;
+}
+
+export interface AdCampaign {
+  id: string;
+  title: string;
+  description: string;
+  url?: string;
+  discountPercentage?: number;
+  badgeText?: string;
+  buttonText: string;
+  active: boolean;
+  type: 'popup' | 'top_banner' | 'card_box' | 'ticker';
+  imageUrl?: string;
+  createdAt: string;
+}
+
+export interface SystemNotification {
+  id: string;
+  title: string;
+  text: string;
+  type: 'info' | 'warning' | 'discount' | 'urgent';
+  active: boolean;
+  date: string;
+  read?: boolean;
+}
+
+export interface BlockedIP {
+  id: string;
+  ip: string;
+  reason: string;
+  blockedAt: string;
+}
+
+export interface SupportTicket {
+  id: string;
+  userName: string;
+  userIp: string;
+  email: string;
+  whatsapp: string;
+  subject: string;
+  message: string;
+  status: 'open' | 'in_progress' | 'closed';
+  createdAt: string;
+}
+
+export interface Order {
+  id: string;
+  userName: string;
+  userIp: string;
+  serviceName: string;
+  quantity: number;
+  targetAccount: string;
+  totalPrice: number;
+  status: 'pending_whatsapp' | 'completed' | 'canceled';
+  createdAt: string;
+}
+
+export interface UserProfile {
+  name: string;
+  ip: string;
+  deviceFingerprint: string;
+  firstSeen: string;
+}
